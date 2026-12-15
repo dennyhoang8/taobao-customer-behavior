@@ -1,17 +1,17 @@
-﻿# Taobao Customer Behavior and Purchase Conversion
+# Taobao Customer Behavior and Purchase Conversion
 
-SEIS 745 â€” Denny Hoang
+SEIS 745 — Denny Hoang
 
 ## Overview
 Analyze 100 million historical shopping events to measure conversion and identify category opportunities.
 
 ## Architecture
-Kaggle API â†’ Python â†’ S3 raw CSV â†’ EMR / PySpark â†’ partitioned Parquet â†’ Spark SQL â†’ Power BI.
+Kaggle API → Python → S3 raw CSV → EMR / PySpark → partitioned Parquet → Spark SQL → Power BI.
 
 ## Dataset
 - Original: https://tianchi.aliyun.com/dataset/649
 - Mirror: https://www.kaggle.com/datasets/marwa80/userbehavior
-- November 25â€“December 3, 2017; China local time.
+- November 25–December 3, 2017; China local time.
 - Raw CSV: 3,672,347,465 bytes. Raw data is not distributed in this repository.
 
 ## Results
@@ -27,18 +27,22 @@ Kaggle API â†’ Python â†’ S3 raw CSV â†’ EMR / PySpark â†’ p
 
 Peak activity: 21:00 (8,369,711 events). Peak hourly conversion: 10:00 (1.6567%). December 2 had 13,777,862 events. Category 4756105 had 2,498,214 eligible view pairs and 0.5138% conversion.
 
+The cart comparison covers 516 eligible categories. Category 4756105 had 151,040 eligible cart pairs, with 3,713 converted within 24 hours and 5,060 within 48 hours. Abandonment fell from 97.5417% to 96.6499%, with 1,347 additional conversions.
+
 ## Reproduction
-Configure Kaggle API credentials and AWS CLI credentials locally. Use Python 3, Kaggle and boto3 (`py -m pip install kaggle boto3`). From the repository root:
+Configure Kaggle API and AWS CLI credentials locally. Install Python dependencies (`py -m pip install kaggle boto3`). Ensure the EMR IAM roles and a suitable subnet are available. From the repository root, run:
 
 ```powershell
-py collection/download_data.py
-py collection/upload_to_s3.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\run_pipeline.ps1" -SubnetId "<your-subnet-id>"
+py tests/test_results.py
 ```
 
-Create the dedicated S3 bucket before uploading (`taobao-dle-<AWS account ID>`). Create an EMR Spark cluster with appropriate IAM roles and network settings. The original run used EMR 7.5.0 and three m5.xlarge instances in us-east-1. Upload `preparation/clean_data.py` and `analysis/customer_analysis.py` to the bucket's `scripts/` prefix. Submit each as a Spark step in cluster deploy mode, passing the bucket name as the script argument. Run preparation before analysis. Download `analytics/results/` CSV outputs and open the Power BI project or report. Refresh embedded data as needed; external CSV synchronization is not configured.
+The pipeline validates or downloads the dataset, creates the dedicated S3 bucket, uploads data and scripts, runs preparation and analysis on EMR 7.5.0 with three m5.xlarge instances, downloads seven CSV results and quality metrics, and terminates the cluster. The automated rerun succeeded; all eight output consistency tests passed. Open the Power BI project separately. Its embedded data does not automatically synchronize with the CSV outputs.
 
 ## Project files
-- `collection/`: download and upload scripts
+- `collection/`: download and upload scripts and exported NiFi flow
+- `run_pipeline.ps1`: automated AWS pipeline
+- `tests/`: eight output consistency tests
 - `preparation/`: Spark cleaning script
 - `analysis/`: Spark SQL analysis script
 - `Taobao_PowerBI_Final/`: Power BI project and dashboard PDF
@@ -47,10 +51,10 @@ Create the dedicated S3 bucket before uploading (`taobao-dle-<AWS account ID>`).
 - `documentation/`: Quality metrics, execution evidence and screenshots
 
 ## Method and limitations
-Conversion is measured for the first eligible action per user-product-behavior combination, using a strictly later purchase and a common complete 48-hour follow-up window. Category analyses require at least 1,000 eligible pairs. Non-conversion is not permanent abandonment. Category names, revenue and demographics are unavailable. NiFi was considered but not tested. The mirror was validated by size, not by checksum against the original. The dashboard uses separately aggregated data and has no universal filters.
+Conversion is measured for the first eligible action per user-product-behavior combination, using a strictly later purchase and a common complete 48-hour follow-up window. Category analyses require at least 1,000 eligible pairs. Non-conversion is not permanent abandonment. Category names, revenue and demographics are unavailable. NiFi successfully invoked the Python collection script using an existing valid dataset; a fresh download through NiFi was not tested. The mirror was validated by size, not by checksum against the original. The dashboard uses separately aggregated data and has no universal filters.
 
 ## Cleanup
-Terminate the dedicated EMR cluster after verification. Delete dedicated S3 storage only after preserving required evidence and results. Never commit credentials or raw data.
+Terminate the dedicated EMR cluster after verification. Delete dedicated S3 storage only after preserving required evidence and results. Never commit credentials or raw data. The final EMR cluster and dedicated S3 bucket were removed after verification.
 
 
 ## NIST Architecture Mapping
@@ -72,6 +76,8 @@ Amazon S3 and EMR provide storage and processing infrastructure.
 
 ## Dashboard
 
+Three pages contain nine charts, including the new 24-hour and 48-hour cart comparison.
+
 [View the completed Power BI dashboard](Taobao_PowerBI_Final/Taobao.pdf)
 
 ## Collection Design
@@ -80,6 +86,5 @@ Python was selected for authenticated Kaggle downloads
 and automated S3 uploads. File-size validation and
 existing-file checks support repeatable ingestion.
 
-NiFi was considered but not tested. The final cart
-category analysis focuses on 48-hour purchase outcomes.
+NiFi was tested twice using GenerateFlowFile, ExecuteStreamCommand and success/failure logging. Both executions validated the existing dataset successfully. The exported flow requires local path configuration. Fresh downloads and S3 uploads through NiFi were not tested. The final cart category analysis compares both 24-hour and 48-hour purchase outcomes.
 
