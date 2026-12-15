@@ -1,6 +1,7 @@
 # Taobao Customer Behavior and Purchase Conversion
 
-SEIS 745 — Denny Hoang
+SEIS 745
+Denny Hoang
 
 ## Overview
 Analyze 100 million historical shopping events to measure conversion and identify category opportunities.
@@ -78,7 +79,7 @@ Amazon S3 and EMR provide storage and processing infrastructure.
 
 Three pages contain nine charts, including the new 24-hour and 48-hour cart comparison.
 
-[View the completed Power BI dashboard](Taobao_PowerBI_Final/Taobao.pdf)
+[View the completed Power BI dashboard](Taobao_PowerBI_Final/Taobao Project Powerbi PDF.pdf)
 
 ## Collection Design
 
