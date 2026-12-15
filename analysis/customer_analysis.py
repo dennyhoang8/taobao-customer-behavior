@@ -178,8 +178,32 @@ save_result("category_opportunities", spark.sql("""
     ORDER BY eligible_views DESC
 """))
 
+# Analysis 7: Compare 24-hour and 48-hour cart abandonment
+
+save_result("cart_abandonment_comparison", spark.sql("""
+    SELECT
+        category_id,
+        COUNT(*) AS eligible_carts,
+        SUM(converted_24h) AS converted_24h,
+        SUM(converted_48h) AS converted_48h,
+        COUNT(*) - SUM(converted_24h) AS unconverted_24h,
+        COUNT(*) - SUM(converted_48h) AS unconverted_48h,
+        ROUND(100.0 * (1 - AVG(converted_24h)), 4)
+            AS abandonment_24h_pct,
+        ROUND(100.0 * (1 - AVG(converted_48h)), 4)
+            AS abandonment_48h_pct,
+        SUM(converted_48h) - SUM(converted_24h)
+            AS additional_conversions
+    FROM conversion
+    WHERE behavior = 'cart'
+    GROUP BY category_id
+    HAVING COUNT(*) >= 1000
+    ORDER BY eligible_carts DESC
+"""))
+
 conversion.unpersist()
 
-print("ALL SIX ANALYSES COMPLETED")
+print("ALL SEVEN ANALYSES COMPLETED")
 
 spark.stop()
+

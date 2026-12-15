@@ -1,0 +1,13 @@
+test_all_seven_outputs_exist (__main__.TestTaobaoResults.test_all_seven_outputs_exist) ... ok
+test_behavior_totals (__main__.TestTaobaoResults.test_behavior_totals) ... ok
+test_cart_abandonment_comparison (__main__.TestTaobaoResults.test_cart_abandonment_comparison) ... ok
+test_cart_results_consistency (__main__.TestTaobaoResults.test_cart_results_consistency) ... ok
+test_daily_totals (__main__.TestTaobaoResults.test_daily_totals) ... ok
+test_data_quality (__main__.TestTaobaoResults.test_data_quality) ... ok
+test_hourly_totals (__main__.TestTaobaoResults.test_hourly_totals) ... ok
+test_view_conversion (__main__.TestTaobaoResults.test_view_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+OK

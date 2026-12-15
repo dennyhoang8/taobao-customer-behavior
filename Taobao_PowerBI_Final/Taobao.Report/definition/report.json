@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -24,5 +24,8 @@
       ]
     }
   ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
   "linguisticSchemaSyncVersion": 2
 }

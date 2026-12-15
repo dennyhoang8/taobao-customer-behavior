@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 24
+            "y": 48
           },
           "nodeIndex": "cart_abandonment",
           "size": {
@@ -23,7 +23,7 @@
         {
           "location": {
             "x": 284,
-            "y": 36
+            "y": 60
           },
           "nodeIndex": "category_opportunities",
           "size": {
@@ -35,7 +35,7 @@
         {
           "location": {
             "x": 568,
-            "y": 60
+            "y": 84
           },
           "nodeIndex": "conversion_windows",
           "size": {
@@ -47,7 +47,7 @@
         {
           "location": {
             "x": 852,
-            "y": 0
+            "y": 24
           },
           "nodeIndex": "daily_trends",
           "size": {
@@ -59,7 +59,7 @@
         {
           "location": {
             "x": 1136,
-            "y": 12
+            "y": 36
           },
           "nodeIndex": "hourly_activity",
           "size": {
@@ -71,7 +71,7 @@
         {
           "location": {
             "x": 1420,
-            "y": 36
+            "y": 60
           },
           "nodeIndex": "hourly_conversion",
           "size": {
@@ -83,7 +83,7 @@
         {
           "location": {
             "x": 1704,
-            "y": 24
+            "y": 48
           },
           "nodeIndex": "top_abandonment",
           "size": {
@@ -95,11 +95,37 @@
         {
           "location": {
             "x": 1988,
-            "y": 24
+            "y": 48
           },
           "nodeIndex": "view_conversion",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 0
+          },
+          "nodeIndex": "cart_abandonment_comparison",
+          "nodeLineageTag": "e73046d9-9d34-4dcb-91df-f000358e03c9",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 0
+          },
+          "nodeIndex": "top_cart_comparison",
+          "nodeLineageTag": "d65ba292-6471-4e73-b184-d210e38da96d",
+          "size": {
+            "height": 296,
             "width": 234
           },
           "zIndex": 0

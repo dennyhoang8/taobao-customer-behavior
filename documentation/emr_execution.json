@@ -1,7 +1,7 @@
 ﻿{
     "Steps": [
         {
-            "Id": "s-0493232HC4OPVXX6GZA",
+            "Id": "s-04146293EELV6CTFE5Z9",
             "Name": "Taobao-Customer-Analysis",
             "Config": {
                 "Jar": "command-runner.jar",
@@ -19,14 +19,14 @@
                 "State": "COMPLETED",
                 "StateChangeReason": {},
                 "Timeline": {
-                    "CreationDateTime": "2026-12-15T02:40:24.980000-06:00",
-                    "StartDateTime": "2026-12-15T02:40:32.699000-06:00",
-                    "EndDateTime": "2026-12-15T02:45:06.805000-06:00"
+                    "CreationDateTime": "2026-12-15T15:21:21.450000-06:00",
+                    "StartDateTime": "2026-12-15T15:21:34.963000-06:00",
+                    "EndDateTime": "2026-12-15T15:26:21.047000-06:00"
                 }
             }
         },
         {
-            "Id": "s-0407435VT2JZW240N2K",
+            "Id": "s-0112463344WMOQL1IOVG",
             "Name": "Taobao-Data-Preparation",
             "Config": {
                 "Jar": "command-runner.jar",
@@ -44,9 +44,9 @@
                 "State": "COMPLETED",
                 "StateChangeReason": {},
                 "Timeline": {
-                    "CreationDateTime": "2026-12-15T02:21:41.746000-06:00",
-                    "StartDateTime": "2026-12-15T02:24:26.101000-06:00",
-                    "EndDateTime": "2026-12-15T02:37:42.623000-06:00"
+                    "CreationDateTime": "2026-12-15T15:07:32.054000-06:00",
+                    "StartDateTime": "2026-12-15T15:07:54.568000-06:00",
+                    "EndDateTime": "2026-12-15T15:20:54.947000-06:00"
                 }
             }
         }
