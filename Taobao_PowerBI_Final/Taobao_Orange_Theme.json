@@ -1,0 +1,14 @@
+{
+  "name": "Taobao Warm Orange",
+  "dataColors": [
+    "#F07832",
+    "#B94712",
+    "#F6B77B",
+    "#8D6B58",
+    "#E6A14D",
+    "#637E76"
+  ],
+  "background": "#FFF5EB",
+  "foreground": "#493126",
+  "tableAccent": "#D85B20"
+}

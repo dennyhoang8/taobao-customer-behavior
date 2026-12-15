@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Taobao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6e78a36b-a3cc-4400-bc70-2aad8626d84a"
+  }
+}

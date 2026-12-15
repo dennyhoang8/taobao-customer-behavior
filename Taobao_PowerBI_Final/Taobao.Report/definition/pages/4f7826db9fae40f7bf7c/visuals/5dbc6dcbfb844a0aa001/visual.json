@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5dbc6dcbfb844a0aa001",
+  "position": {
+    "x": 20,
+    "y": 5,
+    "z": 3000,
+    "height": 74,
+    "width": 1240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Taobao | Purchase Conversion & Category Opportunities",
+                    "textStyle": {
+                      "fontSize": "26pt",
+                      "fontWeight": "bold",
+                      "color": "#B94712"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Purchase outcomes within 24 and 48 hours | Category analysis uses at least 1,000 eligible pairs",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#795548"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

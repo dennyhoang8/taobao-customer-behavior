@@ -1,0 +1,54 @@
+﻿{
+    "Steps": [
+        {
+            "Id": "s-0493232HC4OPVXX6GZA",
+            "Name": "Taobao-Customer-Analysis",
+            "Config": {
+                "Jar": "command-runner.jar",
+                "Properties": {},
+                "Args": [
+                    "spark-submit",
+                    "--deploy-mode",
+                    "cluster",
+                    "s3://taobao-dle-863990222808/scripts/customer_analysis.py",
+                    "taobao-dle-863990222808"
+                ]
+            },
+            "ActionOnFailure": "CANCEL_AND_WAIT",
+            "Status": {
+                "State": "COMPLETED",
+                "StateChangeReason": {},
+                "Timeline": {
+                    "CreationDateTime": "2026-12-15T02:40:24.980000-06:00",
+                    "StartDateTime": "2026-12-15T02:40:32.699000-06:00",
+                    "EndDateTime": "2026-12-15T02:45:06.805000-06:00"
+                }
+            }
+        },
+        {
+            "Id": "s-0407435VT2JZW240N2K",
+            "Name": "Taobao-Data-Preparation",
+            "Config": {
+                "Jar": "command-runner.jar",
+                "Properties": {},
+                "Args": [
+                    "spark-submit",
+                    "--deploy-mode",
+                    "cluster",
+                    "s3://taobao-dle-863990222808/scripts/clean_data.py",
+                    "taobao-dle-863990222808"
+                ]
+            },
+            "ActionOnFailure": "CANCEL_AND_WAIT",
+            "Status": {
+                "State": "COMPLETED",
+                "StateChangeReason": {},
+                "Timeline": {
+                    "CreationDateTime": "2026-12-15T02:21:41.746000-06:00",
+                    "StartDateTime": "2026-12-15T02:24:26.101000-06:00",
+                    "EndDateTime": "2026-12-15T02:37:42.623000-06:00"
+                }
+            }
+        }
+    ]
+}

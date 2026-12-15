@@ -1,0 +1,14 @@
+﻿data/
+*.zip
+*.csv
+.env
+kaggle.json
+__pycache__/
+.venv/
+.aws/
+.kaggle/
+
+!visualizations/results/**/*.csv
+!documentation/data_quality/*.csv
+*.zip
+**/.pbi/

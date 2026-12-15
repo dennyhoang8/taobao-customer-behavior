@@ -1,0 +1,5 @@
+metric,value
+raw_records,100150807
+invalid_records,55576
+exact_duplicates,49
+clean_records,100095182

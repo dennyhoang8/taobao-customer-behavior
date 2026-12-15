@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Taobao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8416c805-47b9-4a97-8178-9a98d1095062"
+  }
+}
